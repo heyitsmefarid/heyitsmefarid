@@ -3,6 +3,14 @@
 // from the site's own content files.
 //
 // Usage: node scripts/generate.mjs <fredport checkout> <this repo> [folder with node_modules/playwright]
+//
+// The README loads its images from jsDelivr pinned to a commit, not from the
+// repo itself, so GitHub sends them through its image proxy (camo) like the
+// badges. Some security tools and networks block GitHub's raw file host,
+// which left the profile blank. Publishing is two steps:
+//   1. run this, commit and push the assets
+//   2. ASSET_REF=$(git rev-parse HEAD) README_ONLY=1 node scripts/generate.mjs <fredport> <this repo>
+//      then commit and push the README
 // Needs Chrome installed and network access (fonts are subset from Google Fonts
 // and embedded, because GitHub shows these SVGs as images, which can't load fonts).
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
@@ -522,6 +530,8 @@ async function footer(t) {
 }
 
 // ── screenshots, shrunk to small WebP data URLs in a real browser ────────────
+const slug = (p, i) => `${String(i + 1).padStart(2, '0')}-${p.id}`
+if (!process.env.README_ONLY) {
 const require = createRequire(path.join(pwDir, 'package.json'))
 const { chromium } = require('playwright')
 const browser = await chromium.launch({ executablePath: ['C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync) })
@@ -548,7 +558,6 @@ await browser.close()
 const out = path.join(repo, 'assets')
 rmSync(out, { recursive: true, force: true })
 mkdirSync(path.join(out, 'projects'), { recursive: true })
-const slug = (p, i) => `${String(i + 1).padStart(2, '0')}-${p.id}`
 for (const [name, t] of Object.entries(THEMES)) {
   const w = (f, s) => writeFileSync(path.join(out, `${f}-${name}.svg`), s)
   w('header', await header(t))
@@ -562,9 +571,12 @@ for (const [name, t] of Object.entries(THEMES)) {
   w('head-contrib', await heading(t, 'grid3', 'Contributions'))
   w('footer', await footer(t))
 }
+}
 
 // ── the README itself ────────────────────────────────────────────────────────
-const pic = (base, alt, width = '100%') => `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${base}-dark.svg"><img alt="${esc(alt)}" src="assets/${base}-light.svg" width="${width}"></picture>`
+const CDN = 'https://cdn.jsdelivr.net/gh/heyitsmefarid/heyitsmefarid'
+const ASSETS = process.env.ASSET_REF ? `${CDN}@${process.env.ASSET_REF}/assets` : 'assets'
+const pic = (base, alt, width = '100%') => `<picture><source media="(prefers-color-scheme: dark)" srcset="${ASSETS}/${base}-dark.svg"><img alt="${esc(alt)}" src="${ASSETS}/${base}-light.svg" width="${width}"></picture>`
 const shield = (label, value, href, logo) => `<a href="${href}"><img alt="${esc(`${label}: ${value}`)}" src="https://img.shields.io/badge/${encodeURIComponent(label.replace(/-/g, '--').replace(/ /g, '_'))}-${encodeURIComponent(value.replace(/-/g, '--').replace(/ /g, '_'))}-319b82?style=for-the-badge&labelColor=1d1d1b${logo ? `&logo=${logo}&logoColor=f8f7f3` : ''}"></a>`
 const s = profile.socials
 const plainAbout = profile.about.map((p) => rich(p).map((w) => w.t).join('')).join(' ')
@@ -606,8 +618,8 @@ ${pic('stack', `Tech stack: ${skillGroups.flatMap((g) => g.items.map((x) => x.na
 ${pic('head-contrib', 'Contributions')}
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/heyitsmefarid/heyitsmefarid/output/snake-dark.svg">
-  <img alt="A snake eating Fred's GitHub contribution graph" src="https://raw.githubusercontent.com/heyitsmefarid/heyitsmefarid/output/snake-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="${CDN}@output/snake-dark.svg">
+  <img alt="A snake eating Fred's GitHub contribution graph" src="${CDN}@output/snake-light.svg" width="100%">
 </picture>
 
 <br><br>
