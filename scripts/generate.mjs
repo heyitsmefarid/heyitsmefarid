@@ -258,6 +258,7 @@ async function header(t) {
   // Roles: each types in, holds, erases. One cycle per role.
   const roleSize = 24, radv = roleSize * MONO_ADV, slot = 3.6, cycle = slot * profile.roles.length
   const lead = "I'm a "
+  const roleStart = (typed + 0.4).toFixed(2)
   const leadW = width(lead, 24, 'sans', 400)
   const longest = Math.max(...profile.roles.map((r) => r.length)) * radv
   const rx = cx - (leadW + longest) / 2 + leadW, ry = 480
@@ -269,7 +270,7 @@ async function header(t) {
       used['mono:400'] = (used['mono:400'] || '') + ch
       const on = s0 + i * 0.06, off = eraseAt + (role.length - 1 - i) * 0.025
       const k = `r${r}c${i}`
-      roleCss += `@keyframes ${k}{0%,${pct(on)}%{opacity:0}${(+pct(on) + 0.01).toFixed(3)}%,${pct(off)}%{opacity:1}${(+pct(off) + 0.01).toFixed(3)}%,100%{opacity:0}}.${k}{animation:${k} ${cycle}s infinite ${(1 + typed).toFixed(2)}s;opacity:${r === 0 ? 1 : 0}}`
+      roleCss += `@keyframes ${k}{0%,${pct(on)}%{opacity:0}${(+pct(on) + 0.01).toFixed(3)}%,${pct(off)}%{opacity:1}${(+pct(off) + 0.01).toFixed(3)}%,100%{opacity:0}}.${k}{animation:${k} ${cycle}s infinite ${roleStart}s backwards;opacity:${r === 0 ? 1 : 0}}`
       return `<tspan class="${k}">${esc(ch)}</tspan>`
     }).join('')
     // caret path for this role
@@ -279,8 +280,8 @@ async function header(t) {
     return { spans, steps, typeEnd }
   })
   const allSteps = roles.flatMap((r) => r.steps).sort((a, b) => a[0] - b[0])
-  roleCss += `@keyframes rcaret{${allSteps.map(([s, x]) => `${pct(s)}%{transform:translateX(${x.toFixed(1)}px)}`).join('')}100%{transform:translateX(0)}}`
-  roleCss += `.rcaret{animation:rcaret ${cycle}s step-end infinite ${(1 + typed).toFixed(2)}s, blink 1s steps(1) infinite;transform:translateX(${(profile.roles[0].length * radv).toFixed(1)}px)}`
+  roleCss += `@keyframes rcaret{0%{transform:translateX(0)}${allSteps.map(([s, x]) => `${pct(s)}%{transform:translateX(${x.toFixed(1)}px)}`).join('')}100%{transform:translateX(0)}}`
+  roleCss += `.rcaret{animation:rcaret ${cycle}s step-end infinite ${roleStart}s backwards, blink 1s steps(1) infinite;transform:translateX(${(profile.roles[0].length * radv).toFixed(1)}px)}`
 
   const css = `${markCss}${catCss}${shelfCss}
     .ch { animation: show .01s steps(1) backwards; }
@@ -342,9 +343,11 @@ async function header(t) {
     <path transform="translate(${nx + nameW + 22} ${ny - 44}) scale(1.4)" d="M12 2.5l2.4 1.7 2.9-.2.9 2.8 2.4 1.7-1 2.7 1 2.8-2.4 1.6-.9 2.8-2.9-.1L12 21.5l-2.4-1.7-2.9.1-.9-2.8L3.4 15.5l1-2.8-1-2.7 2.4-1.7.9-2.8 2.9.2z" fill="${FIXED.blue}"/>
     <path transform="translate(${nx + nameW + 22} ${ny - 44}) scale(1.4)" d="m8.5 12 2.3 2.3 4.7-4.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
+  <g class="in" style="animation-delay:${(typed + 0.1).toFixed(2)}s">
   ${T(rx, ry, lead, { size: 24, fill: t.muted, anchor: 'end' })}
   <text x="${rx}" y="${ry}" font-family="${FONTS.mono.css}" font-size="${roleSize}" fill="${t.acc}" xml:space="preserve">${roles.map((r, i) => `<tspan x="${rx}">${r.spans}</tspan>`).join('')}</text>
   <rect class="rcaret" x="${rx + 2}" y="${ry - 20}" width="2.5" height="26" fill="${t.acc}"/>
+  </g>
   <g class="in" style="animation-delay:.9s">
     ${doodle(t, sx + 6, plankY - 84, 1, radio(t))}
     ${note(sx + 128, plankY - 44, 36, notes[0][0], notes[0][1], notes[0][2], t)}
