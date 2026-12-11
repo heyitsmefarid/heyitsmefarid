@@ -1,5 +1,5 @@
 # Redraws the contribution snake in the profile README once a day, in the
-# portfolio's greens, and publishes it to the `output` branch.
+# fredanthony.dev teal, and publishes it to the `output` branch.
 name: Contribution snake
 
 on:
@@ -22,8 +22,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-light.svg?color_snake=#0e3a2d&color_dots=#dcebe0,#a9c9b5,#77a38d,#3f6f5a,#0e3a2d
-            dist/snake-dark.svg?palette=github-dark&color_snake=#cfeedb&color_dots=#123a2e,#2f5f4d,#5f8f7a,#97c3ad,#cfeedb
+            dist/snake-light.svg?color_snake=#1d1d1b&color_dots=#ebe9e2,#b5e3d6,#7fcfb9,#319b82,#267b66
+            dist/snake-dark.svg?palette=github-dark&color_snake=#ecebe7&color_dots=#1c1c1f,#174a3e,#26806b,#3ec3a3,#86d6c2
 
       - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@v5

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-labelledby="title desc">
+  <title id="title">About me</title>
+  <desc id="desc">About me</desc>
+  <style>
+    @font-face{font-family:'Space Grotesk';font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAU8ABAAAAAACigAAATfAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjAbgWQcVgZgP1NUQVQqAGQRCAqHGIYACxYAATYCJAMoBCAFhDoHIAwHG2IIyMTn+zbfO7Mb28EiT5yIGwkSFwgWxascDrQONZUnYpCqfamuD9wv9a45SiPtTI/sR7+LqHVZFQ0HPIqmLhsl+MBHNhDeK9zGgtdetrJo7D99QAAo5RJbNAgkOoI4Gd8gb4AiYosEgFKfIyANJaBtKt0gZEt69wpkWAYgRQYtmpwriI1oB3xrAnKXQQB00vY1ox88YmCuFn/M4Bsv9CeIP2Pk+2r4ZgHalgmKHKLmm0J0NbUSyhTpXuQ0KMYcyCEDSmyEENeqgyBG9KGeiL/S3lzXF7g0b9GDZ4hyQgkBeLao3klxDXhaS7cjCqBBOgpBbbABmUYJSV21+PCutRfKS7MxlRbGPwQlPNx7/38E7byPpClBurW6Qb6h258etRJmxAKQ5A3eDHqhxeqO2WdWAOGJHB8UKcSRczx6RUEBRdVvKdEMA0xYhg0eUSzI3PeIn4t7xIfFB8W7xDvFW1meYlJcFkTINaXgnwQgHiCVKeIlRXiPecdATqT4/xUKSVosv062MSYjQZa4NjFRH4yQqMAqk4bC4P3nBYM0dI5wgbOCJHga1H9mJLiTBHax0A74tw+TwIuZ6558lgR2CsHtgEACq6ssFN4D+F96Ky3ptrsANsOmhGFhcIKNC/pgJEeAEMUou/fdYywUDgP+8+eHQ6uEBCJC8DzgD+uDkQghgdVVFgqHAcnDYRY6tWnortPnx9kDZ4XgacYxsHtPsdCJfPbsKUKeCtzwi3eH03WxrH+I10iDZwknEEYYGATqZwz3D+IY9Z9h922NUYEId53HFVj+UmVgzGoyZBispjFddE75jLLWVvd/na0Wew+FNrdstt9X++DalB3/vvbRPxs2PZSa9nOKYjypoKC5O7WoSJuyI4fLPPvJxa896pfLkfDmu98o1mvS7/77u9sStw8OJsAmbe3IZwl13u2+qISHe/bn15lq6h19ir56h6lGv1zTpekUOnWa2uNP69IgU6qxNzQ4uyXd9U5bg0a92FTr1OXOJ3Q0lpVvOWYuf183krO94buafcWlr0L1o7ci4fBrxeV/IkH+fnWBJiOvu07lq8++KyP3m9J05WgUSzWe2lZHr6K31aEs0aTOUttqtBqVoNJoauEPaDXgi4+Xrvdavff47rnGeg3dunnWChpTM1xWOFWf5dtaZSmtadS1/+v70duc8FZzIdWwYF2Q3smvmbZON6fNIPnSTnRFtfwwI6/7LZbjvitrfnhfyt3BOdfPic///xEf4VfkFtuC+c4PHQXx+f+K+MjX9VUCdwNm8D9AL0EC9UFFm1HADUNFjSggh7GRWtHCyaQc9fV1TSIWBvk4xQQ3Vl6ATwbE+DhR2o8/ExfBRnxCye5QBFwcyvBIhUdaO1cUNsLoikYKWpwyVEASJP8YRgXf32kjMGEeFljhdia6YYcLNSjE41yYgxPzsMOtiQVnAt66hALY4IQFheiBCjoMwA495mBCB5yS6ZUwwYVF5KMFNizBiGGY4Gx5mg0rUKIEBSiyJp2WUwqtchJxZ2uhgha1o3HaLPsWW7Fgx8VrY1ZOzQlFTpcSg7DSZz039GblC5hrWWiGhz+KGdGlLZ/FZcGC+ZsDPTCgAHPa0GUUwowlOgFyfWER+rbUGFjhnxtdzNemALL/EuR+PfE+lMAc/BYRr3yJvx4AAAA=) format('woff2')}
+    .in { animation: rise .7s cubic-bezier(.16,1,.3,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs><pattern id="rule" width="6" height="4" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#38383c"/></pattern></defs>
+  <g transform="translate(4 26) scale(1.5)" fill="none" stroke="#3ec3a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></g>
+  <text x="56" y="58" font-family="'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="44" fill="#ecebe7" xml:space="preserve" >About me</text>
+  
+  <rect x="4" y="80" width="1192" height="8" fill="url(#rule)"/>
+</svg>

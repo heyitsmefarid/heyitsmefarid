@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-labelledby="title desc">
+  <title id="title">Contributions</title>
+  <desc id="desc">Contributions</desc>
+  <style>
+    @font-face{font-family:'Space Grotesk';font-weight:700;src:url(data:font/woff2;base64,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) format('woff2')}
+    .in { animation: rise .7s cubic-bezier(.16,1,.3,1) backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs><pattern id="rule" width="6" height="4" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#cfcdc5"/></pattern></defs>
+  <g transform="translate(4 26) scale(1.5)" fill="none" stroke="#319b82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g>
+  <text x="56" y="58" font-family="'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="44" fill="#1d1d1b" xml:space="preserve" >Contributions</text>
+  
+  <rect x="4" y="80" width="1192" height="8" fill="url(#rule)"/>
+</svg>
